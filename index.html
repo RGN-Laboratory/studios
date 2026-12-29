@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>RGN Studios | RGN Laboratory</title>
+    <meta name="theme-color" content="#080808" />
+    <link rel="icon" href="logo.png" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;900&family=Chakra+Petch:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: #080808;
+        color: #f4f4f4;
+        font:
+          17px/1.6 "Chakra Petch",
+          sans-serif;
+        overflow-x: hidden;
+      }
+      h1,
+      h2,
+      h3,
+      .brand {
+        font-family: Orbitron, sans-serif;
+        line-height: 1.15;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      p {
+        color: #aaa;
+      }
+      :focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 3px;
+      }
+      #bg {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+      }
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px 5vw;
+        position: sticky;
+        top: 0;
+        background: #080808dd;
+        border-bottom: 1px solid #ffffff26;
+        z-index: 2;
+      }
+      .brand {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .brand img {
+        width: 44px;
+        height: 44px;
+        object-fit: contain;
+      }
+      header {
+        min-height: 92vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 50px 5vw;
+        position: relative;
+        overflow: hidden;
+        perspective: 900px;
+      }
+      header::before {
+        content: "";
+        position: absolute;
+        inset: -20% 0 0;
+        background: conic-gradient(
+          from 150deg at 50% 0,
+          #0000,
+          #ffffff24 30deg,
+          #0000 60deg
+        );
+        animation: beam 6s ease-in-out infinite alternate;
+        pointer-events: none;
+      }
+      header img {
+        width: min(420px, 80vw);
+        aspect-ratio: 1;
+        object-fit: contain;
+        position: relative;
+        filter: drop-shadow(0 0 30px #fff6);
+        transition: transform 0.15s;
+      }
+      h1 {
+        font-size: clamp(2rem, 7vw, 5rem);
+        letter-spacing: 0.06em;
+        text-shadow: 0 0 30px #fff8;
+        margin: 24px 0 12px;
+        position: relative;
+      }
+      .btn {
+        font:
+          500 0.85rem Orbitron,
+          sans-serif;
+        border: 1px solid #888;
+        padding: 12px 20px;
+        margin-top: 20px;
+        display: inline-block;
+        position: relative;
+        transition: 0.25s;
+        clip-path: polygon(
+          10px 0,
+          100% 0,
+          100% calc(100% - 10px),
+          calc(100% - 10px) 100%,
+          0 100%,
+          0 10px
+        );
+      }
+      .btn:hover {
+        background: #fff;
+        color: #000;
+      }
+      .strip {
+        overflow: hidden;
+        background: #000;
+        transform: rotate(-2deg) scale(1.04);
+        margin: 20px 0;
+      }
+      .strip div {
+        display: flex;
+        width: max-content;
+        animation: roll 30s linear infinite;
+        padding: 24px 0;
+        background:
+          repeating-linear-gradient(90deg, #ddd 0 14px, #0000 14px 30px) top 7px
+            left/30px 10px repeat-x,
+          repeating-linear-gradient(90deg, #ddd 0 14px, #0000 14px 30px) bottom
+            7px left/30px 10px repeat-x;
+      }
+      .strip span {
+        width: 240px;
+        height: 110px;
+        margin: 0 6px;
+        display: grid;
+        place-items: center;
+        border: 1px solid #555;
+        background: linear-gradient(135deg, #222, #090909);
+        font:
+          900 1.1rem Orbitron,
+          sans-serif;
+      }
+      section {
+        max-width: 1150px;
+        margin: auto;
+        padding: 80px 5vw;
+      }
+      h2 {
+        font-size: clamp(1.5rem, 4vw, 2.4rem);
+        margin-bottom: 22px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+        gap: 18px;
+      }
+      .card {
+        border: 1px solid #ffffff30;
+        background: #0c0c0cee;
+        padding: 28px;
+        transition: 0.35s;
+      }
+      .card:first-child {
+        grid-column: 1/-1;
+      }
+      .card:hover {
+        background: #f4f4f4;
+        color: #000;
+        transform: translateY(-6px);
+      }
+      .card:hover p {
+        color: #222;
+      }
+      h3 {
+        font-size: 1rem;
+        margin-bottom: 10px;
+      }
+      input {
+        width: 100%;
+        accent-color: #fff;
+        margin: 18px 0;
+      }
+      .screen {
+        aspect-ratio: 21/9;
+        min-height: 180px;
+        display: grid;
+        place-content: center;
+        text-align: center;
+        padding: 20px;
+        border-block: 22px solid #000;
+        outline: 1px solid #555;
+        background: radial-gradient(#333, #0a0a0a);
+      }
+      footer {
+        border-top: 1px solid #ffffff26;
+        padding: 36px 5vw;
+        color: #999;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      @keyframes beam {
+        from {
+          transform: rotate(-7deg);
+        }
+        to {
+          transform: rotate(7deg);
+        }
+      }
+      @keyframes roll {
+        to {
+          transform: translateX(-50%);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before {
+          animation: none !important;
+          transition: none !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="bg" aria-hidden="true"></canvas>
+    <nav>
+      <a class="brand" href="#top"><img src="logo.png" alt="" />RGN Studios</a
+      ><a href="https://rgnlabs.in">RGN Laboratory</a>
+    </nav>
+    <header id="top">
+      <img id="logo" src="logo.png" alt="RGN Studios emblem" />
+      <h1>RGN Studios</h1>
+      <p>Creative production, visual storytelling and digital media.</p>
+      <a class="btn" href="#making">Follow a film from idea to screen</a>
+    </header>
+    <div class="strip" aria-hidden="true"><div id="reel"></div></div>
+    <section id="making">
+      <h2>From idea to screen</h2>
+      <p>Drag through the stages of an animated production.</p>
+      <input
+        type="range"
+        id="stage"
+        min="0"
+        max="5"
+        value="0"
+        aria-label="Production stage"
+      />
+      <div class="screen" role="status">
+        <h3 id="sn"></h3>
+        <p id="st"></p>
+      </div>
+    </section>
+    <section>
+      <h2>What we create</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>2D and 3D animation</h3>
+          <p>Characters and worlds brought to life, drawn or modelled.</p>
+        </article>
+        <article class="card">
+          <h3>Film and short-film production</h3>
+          <p>From script and planning through to the final cut.</p>
+        </article>
+        <article class="card">
+          <h3>CGI and visual effects</h3>
+          <p>Digital imagery that extends what a camera can capture.</p>
+        </article>
+        <article class="card">
+          <h3>Motion graphics</h3>
+          <p>Animated type and design that explains ideas clearly.</p>
+        </article>
+        <article class="card">
+          <h3>3D modelling and rendering</h3>
+          <p>Objects, environments, materials and light.</p>
+        </article>
+        <article class="card">
+          <h3>Digital cinematography</h3>
+          <p>Composition, lighting and camera movement.</p>
+        </article>
+        <article class="card">
+          <h3>Creative storytelling and production</h3>
+          <p>Ideas shaped into stories worth watching.</p>
+        </article>
+      </div>
+    </section>
+    <section>
+      <h2>Now showing</h2>
+      <div class="screen">
+        <h3>Premieres coming soon</h3>
+        <p>
+          <a href="https://www.youtube.com/channel/UCIAyoK1GlqSmgLBmbyxE0JA"
+            ><u>Visit the RGN Laboratory YouTube channel</u></a
+          >
+        </p>
+      </div>
+    </section>
+    <footer>
+      <span>© 2026 RGN Laboratory. All rights reserved.</span
+      ><a href="https://github.com/RGN-Laboratory">GitHub</a>
+    </footer>
+    <script>
+      const $ = (s) => document.querySelector(s),
+        still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+      $("#reel").innerHTML = [
+        "STORY",
+        "ANIMATE",
+        "RENDER",
+        "COMPOSE",
+        "EDIT",
+        "PREMIERE",
+      ]
+        .map((s) => `<span>${s}</span>`)
+        .join("")
+        .repeat(4);
+      const STAGES = [
+        [
+          "Story",
+          "An idea becomes a script with characters, conflict and an ending.",
+        ],
+        ["Storyboard", "Shots are sketched to plan framing and pacing."],
+        ["Modelling", "Characters, props and places are designed and built."],
+        ["Animation", "Movement and performance give them life."],
+        [
+          "Lighting and rendering",
+          "Light and materials turn scenes into final images.",
+        ],
+        ["Edit and sound", "Shots, music and effects come together as a film."],
+      ];
+      function stage() {
+        const i = +$("#stage").value;
+        $("#sn").textContent = `Stage ${i + 1} of 6: ${STAGES[i][0]}`;
+        $("#st").textContent = STAGES[i][1];
+      }
+      $("#stage").oninput = stage;
+      stage();
+      const cv = $("#bg"),
+        c = cv.getContext("2d");
+      let W,
+        H,
+        mx = 0;
+      const S = Array.from({ length: 45 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        z: 0.2 + Math.random(),
+      }));
+      function draw(t) {
+        c.clearRect(0, 0, W, H);
+        for (const q of S) {
+          const x = q.x * W + mx * q.z * 60,
+            y =
+              ((((q.y * H - t * q.z * 0.008 - scrollY * q.z * 0.3) %
+                (H + 120)) +
+                H +
+                120) %
+                (H + 120)) -
+              60,
+            r = q.z * 22;
+          c.fillStyle = `rgba(255,255,255,${0.015 + q.z * 0.025})`;
+          c.strokeStyle = "#ffffff14";
+          c.beginPath();
+          for (let i = 0; i < 6; i++)
+            c.lineTo(
+              x + r * Math.cos((i * Math.PI) / 3),
+              y + r * Math.sin((i * Math.PI) / 3),
+            );
+          c.closePath();
+          c.fill();
+          c.stroke();
+        }
+        if (!still) requestAnimationFrame(draw);
+      }
+      function size() {
+        W = cv.width = innerWidth;
+        H = cv.height = innerHeight;
+        if (still) draw(0);
+      }
+      addEventListener("resize", size);
+      size();
+      if (!still) {
+        requestAnimationFrame(draw);
+        addEventListener("pointermove", (e) => {
+          mx = e.clientX / W - 0.5;
+          const my = e.clientY / H - 0.5;
+          $("#logo").style.transform =
+            `rotateY(${mx * 30}deg) rotateX(${-my * 30}deg)`;
+        });
+      }
+    </script>
+  </body>
+</html>
